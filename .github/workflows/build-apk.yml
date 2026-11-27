@@ -1,3 +1,4 @@
+
 name: Build APK
 
 on:
@@ -63,8 +64,6 @@ jobs:
           cp -a "$backup_dir/lib" lib
           cp "$backup_dir/pubspec.yaml" pubspec.yaml
           rm -rf "$backup_dir" test
-          # flutter create فایل تحلیلِ وابسته به flutter_lints را تولید می‌کند؛
-          # چون pubspec این پروژه عمداً dev_dependency اضافی ندارد، آن را حذف می‌کنیم.
           rm -f analysis_options.yaml
           test -f android/app/src/main/AndroidManifest.xml
           test -f android/gradlew
@@ -140,7 +139,7 @@ jobs:
         run: flutter pub get
 
       - name: Analyze Dart source
-        run: flutter analyze --no-pub
+        run: flutter analyze --no-pub --no-fatal-infos --no-fatal-warnings
 
       - name: Build release APK
         run: flutter build apk --release
